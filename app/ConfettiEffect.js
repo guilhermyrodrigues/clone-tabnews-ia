@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import dynamic from 'next/dynamic';
-import { useEffect, useState } from 'react';
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
-const Confetti = dynamic(() => import('react-confetti'), { ssr: false });
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 const CONFETTI_STYLE = {
-  position: 'fixed',
+  position: "fixed",
   top: 0,
   left: 0,
-  width: '100vw',
-  height: '100vh',
-  pointerEvents: 'none',
+  width: "100vw",
+  height: "100vh",
+  pointerEvents: "none",
   zIndex: 9999,
 };
 
@@ -24,7 +24,7 @@ export default function ConfettiEffect() {
   const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
@@ -46,7 +46,7 @@ export default function ConfettiEffect() {
     };
 
     updateDimensions();
-    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     // Permitir uma chuva de confetes no carregamento e parar a reciclagem após 5 segundos
     const timer = setTimeout(() => {
@@ -54,7 +54,7 @@ export default function ConfettiEffect() {
     }, 5000);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
       if (frameId !== null) {
         window.cancelAnimationFrame(frameId);
       }

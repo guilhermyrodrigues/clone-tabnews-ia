@@ -18,8 +18,11 @@
 
 ## 🚀 Comandos Principais
 
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento local |
-| `npm run build` | Compila o projeto para produção |
-| `npm start` | Inicia a aplicação em modo de produção |
+| Comando                | Descrição                                         |
+| ---------------------- | ------------------------------------------------- |
+| `npm run dev`          | Inicia o servidor de desenvolvimento local        |
+| `npm run build`        | Compila o projeto para produção                   |
+| `npm start`            | Inicia a aplicação em modo de produção            |
+| `npm run lint`         | Executa a verificação de código com o ESLint      |
+| `npm run format`       | Formata os arquivos do projeto com o Prettier     |
+| `npm run format:check` | Verifica a formatação dos arquivos sem alterá-los |

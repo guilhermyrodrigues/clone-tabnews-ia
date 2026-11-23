@@ -1,25 +1,25 @@
-import { Suspense } from 'react';
-import ConfettiEffect from './ConfettiEffect';
+import { Suspense } from "react";
+import ConfettiEffect from "./ConfettiEffect";
 
 async function getTotalContents() {
   try {
     const response = await fetch(
-      'https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1',
+      "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1",
       {
-        method: 'HEAD',
+        method: "HEAD",
         next: { revalidate: 60 },
         signal: AbortSignal.timeout(5000),
-      }
+      },
     );
 
     if (response.ok) {
-      const total = response.headers.get('x-pagination-total-rows');
+      const total = response.headers.get("x-pagination-total-rows");
       if (total) {
         return Number(total);
       }
     }
   } catch (error) {
-    console.error('Falha ao obter total de conteúdos do TabNews:', error);
+    console.error("Falha ao obter total de conteúdos do TabNews:", error);
   }
 
   return null;
@@ -29,8 +29,8 @@ async function TotalContents() {
   const totalContents = await getTotalContents();
 
   return totalContents !== null
-    ? totalContents.toLocaleString('pt-BR')
-    : 'Indisponível';
+    ? totalContents.toLocaleString("pt-BR")
+    : "Indisponível";
 }
 
 export default function Home() {
@@ -57,7 +57,8 @@ export default function Home() {
               </Suspense>
             </div>
             <span className="counter-subtext">
-              (Dado obtido da API pública do TabNews, atualizado a cada 60 segundos)
+              (Dado obtido da API pública do TabNews, atualizado a cada 60
+              segundos)
             </span>
           </div>
 
