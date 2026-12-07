@@ -39,7 +39,7 @@ export default function Home() {
       <ConfettiEffect />
       <main className="container">
         <div className="card">
-          <div className="badge">🚧 Em Construção</div>
+          <div className="badge">🚧 Página Quebrada</div>
 
           <h1 className="title">
             Estamos neste exato momemnto reconstruindo o TabNews, um lugar na
