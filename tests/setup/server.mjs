@@ -1,6 +1,8 @@
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import net from "node:net";
 import { createRequire } from "node:module";
+import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
@@ -79,6 +81,11 @@ function stopServer(child) {
 }
 
 export async function setup({ provide }) {
+  const envDevelopmentPath = path.join(process.cwd(), ".env.development");
+  if (fs.existsSync(envDevelopmentPath)) {
+    process.loadEnvFile(envDevelopmentPath);
+  }
+
   const port = await getAvailablePort();
   const baseUrl = `http://127.0.0.1:${port}`;
 
