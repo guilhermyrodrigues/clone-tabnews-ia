@@ -24,6 +24,14 @@
 
 ---
 
+## 🔀 Fluxo de Trabalho Git (GitHub Flow)
+
+- **Seguir o GitHub Flow:** Toda alteração deve ser desenvolvida em uma branch dedicada e integrada à `main` via Pull Request (PR).
+- **Partir sempre da `main` atualizada:** Antes de criar uma nova branch, certifique-se de atualizar a `main` local com o remoto (`git checkout main && git pull origin main`).
+- **Limpeza após o merge:** Depois do merge do Pull Request, apague sempre a branch local e a branch remota, e atualize a `main` local.
+
+---
+
 ## 🚀 Comandos Principais
 
 | Comando                 | Descrição                                         |
